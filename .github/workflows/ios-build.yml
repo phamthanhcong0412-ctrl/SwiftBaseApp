@@ -1,0 +1,44 @@
+name: iOS Build & Simulator Artifact
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build DemoBase for iOS Simulator
+        run: |
+          xcodebuild \
+            -workspace DemoBase.xcworkspace \
+            -scheme DemoBase \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package Simulator .app for Appetize.io preview
+        run: |
+          cd build/Build/Products/Debug-iphonesimulator
+          zip -r "$GITHUB_WORKSPACE/DemoBase-simulator.zip" DemoBase.app
+
+      - name: Upload DemoBase Simulator artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DemoBase-simulator
+          path: DemoBase-simulator.zip
+          retention-days: 14
