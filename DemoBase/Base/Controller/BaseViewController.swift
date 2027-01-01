@@ -11,15 +11,33 @@ open class BaseViewController: UIViewController {
     }
     open override var preferredStatusBarStyle: UIStatusBarStyle { statusBarType }
 
-    /// Padding cộng thêm để nav bar không dính sát status bar (tùy chỉnh).
+    /// Padding cộng thêm riêng cho iPhone Duo để nav bar không dính sát status bar.
     private let statusBarExtraTopPadding: CGFloat = 16
 
-    /// Chiều cao vùng status bar cho nav tự vẽ = chiều cao thật + padding.
+    /// Kiểm tra thiết bị có phải iPhone Duo (`iPhone19,4`) không (hỗ trợ cả máy thật và Simulator).
+    private var isIPhoneDuo: Bool {
+        #if targetEnvironment(simulator)
+        let identifier = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? ""
+        #else
+        var systemInfo = utsname()
+        uname(&systemInfo)
+        let identifier = Mirror(reflecting: systemInfo.machine).children.reduce(into: "") { result, element in
+            guard let value = element.value as? Int8, value != 0 else { return }
+            result.append(String(UnicodeScalar(UInt8(bitPattern: value))))
+        }
+        #endif
+        return identifier == "iPhone19,4"
+    }
+
+    /// Chiều cao vùng status bar cho nav tự vẽ = chiều cao thật (+ 16pt chỉ trên iPhone Duo).
     var statusBarHeight: CGFloat {
-        let managerHeight = view.window?.windowScene?.statusBarManager?.statusBarFrame.height ?? 0
-        let base = max(managerHeight, view.safeAreaInsets.top)
+        let window = view.window
+        let managerHeight = window?.windowScene?.statusBarManager?.statusBarFrame.height ?? 0
+        let windowTopInset = window?.safeAreaInsets.top ?? 0
+        let base = max(managerHeight, windowTopInset)
         let normalized = base > 0 ? base : 44   // fallback khi chưa có layout
-        return normalized + statusBarExtraTopPadding
+        let extraPadding: CGFloat = isIPhoneDuo ? statusBarExtraTopPadding : 0
+        return normalized + extraPadding
     }
 
     open override func viewDidLoad() {
