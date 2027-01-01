@@ -1,0 +1,24 @@
+PODS:
+  - Alamofire (5.11.2)
+  - Kingfisher (7.12.0)
+  - ObjectMapper (3.5.3)
+
+DEPENDENCIES:
+  - Alamofire (~> 5.2)
+  - Kingfisher (~> 7.0)
+  - ObjectMapper (~> 3.5)
+
+SPEC REPOS:
+  trunk:
+    - Alamofire
+    - Kingfisher
+    - ObjectMapper
+
+SPEC CHECKSUMS:
+  Alamofire: 400275dd1c6d87d95a041861d2a59da4b520a203
+  Kingfisher: 53a10ea35051a436b5fb626ca2dd8f3144d755e9
+  ObjectMapper: 97111c97e054a6ee25917662106689f0b4127b37
+
+PODFILE CHECKSUM: b379c5ba7f2d66a5f7fdb2be9dede7889cdaa6ff
+
+COCOAPODS: 1.16.2

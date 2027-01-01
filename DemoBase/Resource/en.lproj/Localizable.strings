@@ -1,0 +1,6 @@
+/* DemoBase — English */
+"Common_Error" = "Something went wrong";
+"Demo_Home_Reload_Button" = "Reload demo API";
+"Demo_Home_Loading" = "Loading...";
+"Demo_Home_Push_Button" = "Push screen (XIB)";
+"Demo_Home_Present_Button" = "Present screen (XIB)";

@@ -1,0 +1,6 @@
+/* DemoBase — Tiếng Việt */
+"Common_Error" = "Đã có lỗi xảy ra";
+"Demo_Home_Reload_Button" = "Gọi lại API demo";
+"Demo_Home_Loading" = "Đang tải...";
+"Demo_Home_Push_Button" = "Mở màn PUSH (XIB)";
+"Demo_Home_Present_Button" = "Mở màn PRESENT (XIB)";

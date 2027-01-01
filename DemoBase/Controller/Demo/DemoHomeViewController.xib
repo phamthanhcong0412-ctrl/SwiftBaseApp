@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="DemoHomeViewController" customModule="DemoBase" customModuleProvider="target">
+            <connections>
+                <outlet property="navBarView" destination="navBar" id="o-nav"/>
+                <outlet property="presentButton" destination="btnPresent" id="o-present"/>
+                <outlet property="pushButton" destination="btnPush" id="o-push"/>
+                <outlet property="reloadButton" destination="btnReload" id="o-reload"/>
+                <outlet property="resultLabel" destination="result" id="o-result"/>
+                <outlet property="statusBarHeightConstraint" destination="sbh" id="o-sbh"/>
+                <outlet property="statusBarView" destination="statusBar" id="o-status"/>
+                <outlet property="titleLabel" destination="title" id="o-title"/>
+                <outlet property="view" destination="root" id="o-view"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="root">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="statusBar">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="59"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="navBar">
+                    <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Demo Base" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="title">
+                            <rect key="frame" x="150" y="11" width="93" height="22"/>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                            <color key="textColor" systemColor="labelColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="title" firstAttribute="centerX" secondItem="navBar" secondAttribute="centerX" id="t1"/>
+                        <constraint firstItem="title" firstAttribute="centerY" secondItem="navBar" secondAttribute="centerY" id="t2"/>
+                    </constraints>
+                </view>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="stack">
+                    <rect key="frame" x="96" y="320" width="200" height="220"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btnReload">
+                            <rect key="frame" x="40" y="0.0" width="120" height="34"/>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Loading..." textAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="result">
+                            <rect key="frame" x="55" y="54" width="90" height="21"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <color key="textColor" systemColor="labelColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btnPush">
+                            <rect key="frame" x="40" y="95" width="120" height="34"/>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="btnPresent">
+                            <rect key="frame" x="40" y="149" width="120" height="34"/>
+                        </button>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="safe"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="statusBar" firstAttribute="top" secondItem="root" secondAttribute="top" id="s1"/>
+                <constraint firstItem="statusBar" firstAttribute="leading" secondItem="root" secondAttribute="leading" id="s2"/>
+                <constraint firstItem="statusBar" firstAttribute="trailing" secondItem="root" secondAttribute="trailing" id="s3"/>
+                <constraint firstItem="statusBar" firstAttribute="height" constant="59" id="sbh"/>
+                <constraint firstItem="navBar" firstAttribute="top" secondItem="statusBar" secondAttribute="bottom" id="n1"/>
+                <constraint firstItem="navBar" firstAttribute="leading" secondItem="root" secondAttribute="leading" id="n2"/>
+                <constraint firstItem="navBar" firstAttribute="trailing" secondItem="root" secondAttribute="trailing" id="n3"/>
+                <constraint firstItem="navBar" firstAttribute="height" constant="44" id="n4"/>
+                <constraint firstItem="stack" firstAttribute="top" secondItem="navBar" secondAttribute="bottom" constant="40" id="st1"/>
+                <constraint firstItem="stack" firstAttribute="centerX" secondItem="root" secondAttribute="centerX" id="st2"/>
+                <constraint firstItem="stack" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="root" secondAttribute="leading" constant="24" id="st3"/>
+                <constraint firstItem="stack" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="root" secondAttribute="trailing" constant="-24" id="st4"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="labelColor">
+            <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
